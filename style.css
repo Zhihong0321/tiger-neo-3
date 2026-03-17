@@ -123,11 +123,35 @@ canvas {
         #030406;
 }
 
+.canvas-surface {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+}
+
 #pdfCanvas {
     display: block;
     max-width: 100%;
     max-height: 100%;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.brand-mask {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(6rem, 16vw, 10rem);
+    padding: clamp(0.3rem, 0.9vw, 0.5rem) clamp(0.45rem, 1.2vw, 0.75rem);
+    background: rgba(0, 0, 0, 0.96);
+    border-top-left-radius: 1rem;
+    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+}
+
+.brand-mask img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .chrome-button,

@@ -21,7 +21,12 @@
             </header>
 
             <section id="canvasFrame" class="canvas-frame">
-                <canvas id="pdfCanvas" aria-label="Current proposal slide"></canvas>
+                <div class="canvas-surface">
+                    <canvas id="pdfCanvas" aria-label="Current proposal slide"></canvas>
+                    <div class="brand-mask" aria-hidden="true">
+                        <img src="assets/brand/logo-white-cropped.png" alt="">
+                    </div>
+                </div>
             </section>
 
             <button id="tapPrev" class="tap-zone tap-zone-prev" type="button" aria-label="Previous slide"></button>
