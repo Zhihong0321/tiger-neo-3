@@ -7,5 +7,6 @@ REPO NAME : TigerNeo3 - Slide
 - Added Railpack static hosting config for Railway deployment
 - Expanded the mobile viewer to use nearly full screen by overlaying controls instead of reserving layout space
 - Cropped the white logo and added a branded overlay to hide the NotebookLM watermark on the mobile viewer
+- Enabled mobile pinch zoom by removing viewport zoom restrictions from the slide viewer
 
 =====================
