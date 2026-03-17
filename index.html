@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Tiger Neo 3 Proposal Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app-shell">
+        <main id="stage" class="presentation-stage" aria-label="Tiger Neo 3 proposal viewer">
+            <header class="viewer-chrome">
+                <div class="viewer-copy">
+                    <p class="viewer-kicker">Tiger Neo 3 Proposal</p>
+                    <p id="status" class="viewer-status">Loading PDF...</p>
+                </div>
+                <button id="fullscreenButton" class="chrome-button" type="button">Fullscreen</button>
+            </header>
+
+            <section id="canvasFrame" class="canvas-frame">
+                <canvas id="pdfCanvas" aria-label="Current proposal slide"></canvas>
+            </section>
+
+            <button id="tapPrev" class="tap-zone tap-zone-prev" type="button" aria-label="Previous slide"></button>
+            <button id="tapNext" class="tap-zone tap-zone-next" type="button" aria-label="Next slide"></button>
+
+            <footer class="viewer-controls">
+                <button id="prevButton" class="nav-button" type="button" aria-label="Previous slide">Prev</button>
+                <p id="pageIndicator" class="page-indicator">0 / 0</p>
+                <button id="nextButton" class="nav-button" type="button" aria-label="Next slide">Next</button>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
