@@ -1,6 +1,6 @@
 {
   "title": "Proposal Final",
-  "totalSlides": 18,
+  "totalSlides": 22,
   "slides": [
     {
       "src": "assets/rendered-proposal-final/slide-001.webp",
@@ -24,6 +24,26 @@
     },
     {
       "src": "assets/rendered-proposal-final/slide-005.webp",
+      "width": 2064,
+      "height": 1152
+    },
+    {
+      "src": "assets/rendered-proposal-final/authority-slide-001.webp",
+      "width": 2064,
+      "height": 1152
+    },
+    {
+      "src": "assets/rendered-proposal-final/authority-slide-002.webp",
+      "width": 2064,
+      "height": 1152
+    },
+    {
+      "src": "assets/rendered-proposal-final/authority-slide-003.webp",
+      "width": 2064,
+      "height": 1152
+    },
+    {
+      "src": "assets/rendered-proposal-final/authority-slide-004.webp",
       "width": 2064,
       "height": 1152
     },
