@@ -1,6 +1,6 @@
 {
   "title": "Proposal Final",
-  "totalSlides": 22,
+  "totalSlides": 23,
   "slides": [
     {
       "src": "assets/rendered-proposal-final/slide-001.webp",
@@ -111,6 +111,11 @@
       "src": "assets/rendered-proposal-final/slide-018.webp",
       "width": 2064,
       "height": 1152
+    },
+    {
+      "src": "assets/rendered-proposal-final/added-group-award-slide.webp",
+      "width": 1376,
+      "height": 768
     }
   ]
 }
