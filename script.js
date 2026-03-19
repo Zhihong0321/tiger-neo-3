@@ -1,6 +1,7 @@
 const SLIDES_MANIFEST = "./assets/rendered-proposal-final/slides.json";
 const LANDSCAPE_RATIO = 16 / 9;
 const CONTROL_IDLE_MS = 2400;
+const PRELOAD_CONCURRENCY = 3;
 
 const app = document.getElementById("app");
 const stage = document.getElementById("stage");
@@ -23,6 +24,8 @@ let controlTimer = null;
 let layoutFrame = null;
 let frameBox = { width: 0, height: 0 };
 let currentImage = null;
+let preloadActiveCount = 0;
+let preloadQueue = [];
 
 const imageCache = new Map();
 
@@ -161,6 +164,59 @@ function loadImage(src) {
     return promise;
 }
 
+function buildPreloadQueue() {
+    const queuedSources = new Set();
+    const plannedSlides = [];
+
+    for (let index = currentSlideNumber; index < slideDeck.length; index += 1) {
+        const slide = slideDeck[index];
+        if (!slide || imageCache.has(slide.src) || queuedSources.has(slide.src)) {
+            continue;
+        }
+
+        queuedSources.add(slide.src);
+        plannedSlides.push(slide.src);
+    }
+
+    for (let index = currentSlideNumber - 2; index >= 0; index -= 1) {
+        const slide = slideDeck[index];
+        if (!slide || imageCache.has(slide.src) || queuedSources.has(slide.src)) {
+            continue;
+        }
+
+        queuedSources.add(slide.src);
+        plannedSlides.push(slide.src);
+    }
+
+    return plannedSlides;
+}
+
+function pumpPreloadQueue() {
+    while (preloadActiveCount < PRELOAD_CONCURRENCY && preloadQueue.length > 0) {
+        const src = preloadQueue.shift();
+
+        if (!src || imageCache.has(src)) {
+            continue;
+        }
+
+        preloadActiveCount += 1;
+
+        loadImage(src)
+            .catch((error) => {
+                console.warn("Background preload failed:", error);
+            })
+            .finally(() => {
+                preloadActiveCount -= 1;
+                pumpPreloadQueue();
+            });
+    }
+}
+
+function scheduleSmartPreload() {
+    preloadQueue = buildPreloadQueue();
+    pumpPreloadQueue();
+}
+
 async function renderSlide(slideNumber) {
     const slide = slideDeck[slideNumber - 1];
 
@@ -174,16 +230,7 @@ async function renderSlide(slideNumber) {
     drawCurrentSlide();
     updateControls();
     setStatus(`Slide ${slideNumber} of ${slideDeck.length}`);
-
-    // Light preloading keeps next/previous navigation responsive on mobile.
-    const nextSlide = slideDeck[slideNumber];
-    const prevSlide = slideDeck[slideNumber - 2];
-    if (nextSlide) {
-        void loadImage(nextSlide.src);
-    }
-    if (prevSlide) {
-        void loadImage(prevSlide.src);
-    }
+    scheduleSmartPreload();
 }
 
 async function goToSlide(slideNumber) {
