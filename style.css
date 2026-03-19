@@ -157,7 +157,8 @@ canvas {
 }
 
 .chrome-button,
-.nav-button {
+.nav-button,
+.return-button {
     position: relative;
     z-index: 4;
     border: 1px solid var(--panel-border);
@@ -175,6 +176,25 @@ canvas {
 .nav-button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
+}
+
+.return-button {
+    position: absolute;
+    right: max(0.9rem, env(safe-area-inset-right));
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    z-index: 5;
+    background: linear-gradient(135deg, #f2c14e 0%, #ffd978 100%);
+    border-color: rgba(255, 217, 120, 0.48);
+    color: #0a0d12;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+}
+
+.return-button:hover {
+    transform: translateY(-1px);
+}
+
+.return-button[hidden] {
+    display: none;
 }
 
 .tap-zone {
@@ -210,7 +230,8 @@ body.controls-hidden .viewer-controls {
 
 @media (max-width: 900px) {
     .chrome-button,
-    .nav-button {
+    .nav-button,
+    .return-button {
         padding: 0.66rem 0.9rem;
     }
 }

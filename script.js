@@ -11,9 +11,11 @@ const pageIndicator = document.getElementById("pageIndicator");
 const fullscreenButton = document.getElementById("fullscreenButton");
 const prevButton = document.getElementById("prevButton");
 const nextButton = document.getElementById("nextButton");
+const returnButton = document.getElementById("returnButton");
 const tapPrev = document.getElementById("tapPrev");
 const tapNext = document.getElementById("tapNext");
 const context = canvas.getContext("2d", { alpha: false });
+const returnTarget = getReturnTarget();
 
 let slideDeck = [];
 let currentSlideNumber = 1;
@@ -28,16 +30,34 @@ function setStatus(message) {
     statusLabel.textContent = message;
 }
 
+function getReturnTarget() {
+    const params = new URLSearchParams(window.location.search);
+    const rawReturn = params.get("return");
+
+    if (!rawReturn) {
+        return "";
+    }
+
+    try {
+        return new URL(rawReturn, window.location.href).toString();
+    } catch (error) {
+        console.warn("Ignoring invalid return URL:", rawReturn, error);
+        return "";
+    }
+}
+
 function updateControls() {
     const totalSlides = slideDeck.length;
     const canGoPrev = currentSlideNumber > 1;
     const canGoNext = totalSlides > 0 && currentSlideNumber < totalSlides;
+    const shouldShowReturn = Boolean(returnTarget) && totalSlides > 0 && currentSlideNumber === totalSlides;
 
     prevButton.disabled = !canGoPrev;
     nextButton.disabled = !canGoNext;
     tapPrev.disabled = !canGoPrev;
     tapNext.disabled = !canGoNext;
     pageIndicator.textContent = totalSlides ? `${currentSlideNumber} / ${totalSlides}` : "0 / 0";
+    returnButton.hidden = !shouldShowReturn;
 }
 
 function showControls() {
@@ -230,6 +250,14 @@ function bindEvents() {
 
     fullscreenButton.addEventListener("click", () => {
         void openFullscreen();
+    });
+
+    returnButton.addEventListener("click", () => {
+        if (!returnTarget) {
+            return;
+        }
+
+        window.location.href = returnTarget;
     });
 
     stage.addEventListener("pointerdown", showControls, { passive: true });
